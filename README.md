@@ -29,8 +29,9 @@ service has a page at `/services/...` from `src/pages/Service.tsx`.
 
 ## Search engines
 
-- `site.url` in `src/content/site.ts` is the live address. **Fill it in before publishing.** Until then the live build
-  on Vercel stops with an error, and other builds ask search engines not to list the pages.
+- The live address comes from the environment variable `VITE_SITE_URL`, for example `https://www.example.com`. On
+  Vercel, add it under Settings > Environment Variables and redeploy. Locally, copy `.env.example` to `.env`.
+  **Set it before launch.** Without it the site works, but every page asks search engines not to list it, there is no sitemap, and shared links show no picture.
 - `src/content/seo.ts`: the title and description of every page, as shown in Google and link previews.
 - `src/head.ts`: the remaining tags, and the business details for search engines. Add only facts, and never ratings.
 - `public/og.jpg` (1200 x 630) is the picture shown when a link is shared.

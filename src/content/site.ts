@@ -3,8 +3,8 @@
  * Edit this file to change text; components only handle presentation.
  */
 export const site = {
-  /** The live address, such as 'https://www.example.com', with no slash at the end. The live build needs it. */
-  url: '' as string,
+  /** The live address, from the VITE_SITE_URL environment variable. Google will not list the site until it is set. */
+  url: ((import.meta.env.VITE_SITE_URL as string | undefined) ?? '').trim().replace(/\/+$/, ''),
   name: 'Aalavriksham',
   fullName: 'Aalavriksham Senior Living',
   tagline: 'Companionship, love, dignity and care in every day life',

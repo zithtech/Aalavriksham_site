@@ -3,7 +3,7 @@ import { services, site } from './content/site'
 
 // Used only by the build, so none of this reaches the browser as JavaScript.
 
-/** Stands in until site.url is filled in. Pages built without it also ask not to be indexed. */
+/** Stands in until VITE_SITE_URL is set. Pages built without it also ask not to be indexed. */
 const base = site.url || 'https://domain-not-set.example'
 const businessId = `${base}/#business`
 

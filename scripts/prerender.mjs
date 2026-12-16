@@ -13,11 +13,12 @@ const fail = (message) => {
 
 if (siteUrl) {
   if (!URL.canParse(siteUrl) || new URL(siteUrl).origin !== siteUrl || !siteUrl.startsWith('https://'))
-    fail(`site.url in src/content/site.ts should look like https://www.example.com, not "${siteUrl}".`)
-} else if (process.env.VERCEL_ENV === 'production') {
-  fail('Set site.url in src/content/site.ts to the live address before publishing. Search engines need it.')
+    fail(`VITE_SITE_URL should look like https://www.example.com, not "${siteUrl}".`)
 } else {
-  console.warn('\nsite.url is empty, so these pages ask search engines not to list them. Fine for a preview only.')
+  console.warn(
+    '\nNote: VITE_SITE_URL is not set, so every page asks Google not to list it.' +
+      '\nThe site works. Set it to the live address before launch.\n',
+  )
 }
 
 const write = async (file, text) => {
