@@ -1,0 +1,20 @@
+# Installed packages and build output
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Private settings
+.env
+.env.*
+!.env.example
+.vercel
+.claude/settings.local.json
+
+# Logs, editors and operating systems
+*.log
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db

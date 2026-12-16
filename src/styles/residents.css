@@ -1,0 +1,86 @@
+.residents .branch { margin-top: -14px; margin-bottom: 0; }
+.residents__intro { max-width: 46rem; padding-block: clamp(36px, 5vw, 72px) clamp(36px, 4.5vw, 64px); }
+.residents__intro h1 { font-size: clamp(2.5rem, 5.2vw, 5rem); }
+.residents__intro p { margin-top: 18px; font-size: 1.25rem; }
+
+/* Tall videos hang at two heights, like the roots on the home page */
+.residents__videos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(48px, 6vw, 88px) clamp(18px, 2.4vw, 36px);
+}
+.video--wide { grid-column: span 2; }
+.video--tall:nth-child(even) { margin-top: 56px; }
+
+.video__frame {
+  position: relative;
+  border-radius: 28px;
+  background: var(--deep);
+  overflow: hidden;
+}
+.video--wide .video__frame { aspect-ratio: 16 / 9; }
+.video--tall .video__frame { aspect-ratio: 9 / 16; }
+.video__frame > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video button { padding: 0; background: none; cursor: pointer; }
+.video button:focus-visible { outline-offset: -6px; border-radius: 28px; outline-color: #fff; }
+.video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.video button:hover img { transform: scale(1.035); }
+.video button svg {
+  position: absolute;
+  left: clamp(16px, 2vw, 28px);
+  bottom: clamp(16px, 2vw, 28px);
+  width: clamp(64px, 6vw, 88px);
+  filter: drop-shadow(0 6px 18px rgb(15 59 42 / 0.4));
+}
+.video circle { fill: #fff; transition: fill 0.2s; }
+.video path { fill: var(--fig); transition: fill 0.2s; }
+.video button:hover circle { fill: var(--fig); }
+.video button:hover path { fill: #fff; }
+.video__title { margin-top: 20px; font: 400 clamp(1.4rem, 1.9vw, 1.85rem)/1.1 var(--display); letter-spacing: -0.005em; text-wrap: balance; }
+.video__sample { margin-top: 8px; font-size: 1rem; }
+
+.residents-preview { padding-top: var(--space); }
+.residents-preview .residents__videos { margin-top: 56px; }
+.residents-preview > .text-link { margin-top: 40px; }
+
+.residents__next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 48px;
+  margin-top: var(--space);
+  padding-block: clamp(36px, 4vw, 60px);
+  border-block: 1px solid var(--line);
+}
+
+@media (max-width: 960px) {
+  .residents__videos { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .residents__videos { display: block; }
+  .residents-preview .residents__videos { margin-top: 36px; }
+  .video + .video { margin-top: 52px; }
+  .video__frame { border-radius: 22px; }
+  .video--tall .video__frame { max-width: 330px; }
+}
+
+/* On phones the home page shows the videos as a row to swipe, with the next one peeking in */
+@media (max-width: 600px) {
+  .residents-preview .residents__videos {
+    display: flex;
+    gap: 16px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+  }
+  .residents-preview .video { flex: 0 0 min(72vw, 300px); margin-top: 0; scroll-snap-align: start; }
+}

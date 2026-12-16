@@ -1,0 +1,43 @@
+/* A service's own page. Its details share the .service-text styles with the popup. */
+.service { padding-top: clamp(12px, 2vw, 28px); }
+.service__trail ol { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0; padding: 0; list-style: none; }
+.service__trail li { display: flex; align-items: center; min-height: 44px; color: var(--soft); font-size: 1rem; }
+.service__trail li + li::before { content: '/'; margin-right: 12px; color: #8da091; }
+.service__trail a { padding-block: 8px; text-underline-offset: 5px; text-decoration-color: #9dc193; }
+
+.service__top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px clamp(32px, 6vw, 104px);
+  align-items: center;
+  margin-top: clamp(16px, 2vw, 28px);
+}
+.service__top img { display: block; width: 100%; max-width: 620px; height: auto; margin-left: auto; border-radius: 28px; }
+.service__place { margin-top: 16px; color: var(--leaf); font-weight: 560; }
+.service__lead { max-width: 32em; margin: 18px 0 30px; color: var(--ink); font-size: 1.25rem; }
+
+/* What is included on the left, the rest beside it */
+.service__text { columns: 2; column-gap: clamp(32px, 6vw, 104px); margin-top: clamp(56px, 7vw, 112px); }
+.service__text section { break-inside: avoid; padding-bottom: 44px; }
+.service__text h2 { font-size: clamp(1.6rem, 2.3vw, 2.2rem); }
+
+.service__others { padding-top: clamp(48px, 6vw, 96px); }
+.service__others ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px clamp(16px, 2vw, 32px); margin-top: 40px; }
+.service__others a { display: block; text-decoration: underline transparent 2px; text-underline-offset: 6px; transition: text-decoration-color 0.2s; }
+.service__others a:hover { text-decoration-color: var(--fig); }
+.service__others img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 22px; object-fit: cover; }
+.service__others span { display: block; margin-top: 14px; font: 400 1.3rem/1.2 var(--display); }
+
+@media (max-width: 900px) {
+  .service__top { grid-template-columns: 1fr; }
+  .service__text { columns: 1; }
+  .service__top img { margin-inline: auto; border-radius: 22px; }
+  /* The fixed call bar already offers both actions */
+  .service__top .actions { display: none; }
+  .service__lead { margin-bottom: 0; font-size: 1.15rem; }
+  .service__others ul { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 560px) {
+  .service__others ul { grid-template-columns: 1fr 1fr; }
+  .service__others span { font-size: 1.15rem; }
+}
