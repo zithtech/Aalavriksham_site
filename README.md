@@ -13,9 +13,10 @@ npm run lint
 
 - `src/content/site.ts`: all copy, phone numbers, address and services. Edit this to change text.
 - `src/content/serviceDetails.ts`: the in-depth text in each service's "View details" popup.
-- `src/components/`: one file per page section, plus the illustrations (`ServiceArt`, `MealArt`, `NightScene`).
+- `src/components/`: one file per page section, plus the illustrations (`ServiceArt`, `MealArt`, `HomeFront`).
 - `src/components/Choice.tsx`: the dropdowns in the enquiry sentence.
 - `src/components/banyan.ts`: drawing and physics for the hero tree, also used in the corner of the service popups.
+- `src/components/limbs.ts`: the tree in the services section, drawn around the text with one limb for each service.
 - `src/styles/base.css`: colours, type and buttons. `sections.css`: layout per section.
 
 ## Pages

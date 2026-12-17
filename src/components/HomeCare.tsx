@@ -2,20 +2,22 @@ import { useRef } from 'react'
 import { Link } from 'react-router'
 import { homeCare, servicePath, site } from '../content/site'
 import { useScrollProgress } from '../hooks/useScrollProgress'
-import { NightScene } from './NightScene'
+import { Doorway, Eave, Kolam } from './HomeFront'
 
+/** The front of a home. Its three doors open on the help that can come to it. */
 export function HomeCare() {
-  const ref = useRef<HTMLElement>(null)
-  useScrollProgress(ref)
+  const doors = useRef<HTMLUListElement>(null)
+  useScrollProgress(doors)
 
   return (
-    <section className="homecare" id="home-care" ref={ref}>
-      <div className="homecare__text">
+    <section className="homecare" id="home-care">
+      <Eave />
+      <div className="homecare__intro wrap">
+        <h2>When home is where they want to be</h2>
         <div>
-          <h2>When home is where they want to be</h2>
           <p>Home care services for elders who live in their own home, in the day and through the night.</p>
           <div className="actions">
-            <a className="button button--light" href={site.phones[0].href}>
+            <a className="button" href={site.phones[0].href}>
               Call {site.phones[0].label}
             </a>
             <Link className="text-link" to={servicePath('home')}>
@@ -23,16 +25,19 @@ export function HomeCare() {
             </Link>
           </div>
         </div>
-        <dl>
-          {homeCare.map((item) => (
-            <div key={item.name}>
-              <dt>{item.name}</dt>
-              <dd>{item.text}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
-      <NightScene />
+      <ul className="homecare__doors" ref={doors}>
+        {homeCare.map((item, i) => (
+          <li key={item.id}>
+            <Doorway id={item.id} index={i} />
+            <Kolam />
+            <div>
+              <h3>{item.name}</h3>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

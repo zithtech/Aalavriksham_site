@@ -53,7 +53,7 @@ export function Contact({ service, onServiceChange }: Props) {
             options={services.map((s) => ({
               value: s.id,
               label: s.name.toLowerCase(),
-              art: <ServiceArt id={s.id} small />,
+              art: <ServiceArt id={s.id} />,
             }))}
             onChange={onServiceChange}
           />{' '}

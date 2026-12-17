@@ -167,13 +167,18 @@ export const services: { id: ServiceId; slug: string; name: string; text: string
   },
 ]
 
+/** The line beside the portrait on the red wall, from the vision above */
+export const promise = 'Growing older never has to mean growing lonely'
+
 export const servicePath = (id: ServiceId) => `/services/${services.find((s) => s.id === id)!.slug}`
 
-export const homeCare = [
-  { name: '24/7 nursing', text: 'Nursing care at home, through the day and the night.' },
-  { name: 'Ambulance service', text: 'Transport arranged when your elder needs to be moved.' },
-  { name: 'On-call doctor', text: 'A doctor you can reach when something doesn’t feel right.' },
-] as const
+export type HomeCareId = 'nursing' | 'ambulance' | 'doctor'
+
+export const homeCare: { id: HomeCareId; name: string; text: string }[] = [
+  { id: 'nursing', name: '24/7 nursing', text: 'Nursing care at home, through the day and the night.' },
+  { id: 'ambulance', name: 'Ambulance service', text: 'Transport arranged when your elder needs to be moved.' },
+  { id: 'doctor', name: 'On-call doctor', text: 'A doctor you can reach when something doesn’t feel right.' },
+]
 
 export type MealId = 'breakfast' | 'lunch' | 'snacks' | 'dinner'
 

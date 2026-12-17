@@ -57,7 +57,7 @@ function ServicePage({ id, name }: { id: ServiceId; name: string }) {
             .map((s) => (
               <li key={s.id}>
                 <Link to={servicePath(s.id)}>
-                  <ServiceArt id={s.id} small />
+                  <ServiceArt id={s.id} />
                   <span>{s.name}</span>
                 </Link>
               </li>

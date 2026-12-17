@@ -1,6 +1,6 @@
 /** Drawing and physics for the hero banyan. Framework-free canvas code. */
 
-type Ctx = CanvasRenderingContext2D
+export type Ctx = CanvasRenderingContext2D
 export type Pointer = { x: number; y: number; vx: number; vy: number; active: boolean }
 type Node = { x: number; y: number; px: number; py: number }
 type Root = { nodes: Node[]; gap: number; width: number; colour: string; phase: number }
@@ -19,11 +19,11 @@ export type Scene = {
   roots: Root[]
 }
 
-const TAU = Math.PI * 2
-const LEAVES = ['#0d3324', '#14472f', '#1d5c3a', '#2f7746', '#4d9455', '#79b266', '#a6cd80']
-const BARK = ['#a89a86', '#95866f', '#82735f', '#6d5f4e', '#594d40']
+export const TAU = Math.PI * 2
+export const LEAVES = ['#0d3324', '#14472f', '#1d5c3a', '#2f7746', '#4d9455', '#79b266', '#a6cd80']
+export const BARK = ['#a89a86', '#95866f', '#82735f', '#6d5f4e', '#594d40']
 
-function random(seed: number) {
+export function random(seed: number) {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
@@ -356,7 +356,7 @@ function drawSwing(c: Ctx, s: Scene, angle: number) {
   c.restore()
 }
 
-function leaf(c: Ctx, x: number, y: number, len: number, turn: number, colour: string, rib: boolean) {
+export function leaf(c: Ctx, x: number, y: number, len: number, turn: number, colour: string, rib: boolean) {
   c.save()
   c.translate(x, y)
   c.rotate(turn)
@@ -377,14 +377,14 @@ function leaf(c: Ctx, x: number, y: number, len: number, turn: number, colour: s
   c.restore()
 }
 
-function fig(c: Ctx, x: number, y: number, r: number) {
+export function fig(c: Ctx, x: number, y: number, r: number) {
   c.fillStyle = '#c9302c'
   ellipse(c, x, y, r, r)
   c.fillStyle = '#ee7a66'
   ellipse(c, x - r * 0.3, y - r * 0.35, r * 0.28, r * 0.28)
 }
 
-function ellipse(c: Ctx, x: number, y: number, rx: number, ry: number) {
+export function ellipse(c: Ctx, x: number, y: number, rx: number, ry: number) {
   c.beginPath()
   c.ellipse(x, y, rx, ry, 0, 0, TAU)
   c.fill()

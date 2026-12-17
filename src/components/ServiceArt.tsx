@@ -60,14 +60,9 @@ const posters: Record<ServiceId, Poster> = {
   },
 }
 
-/** `small` picks the close-up. The service's name is always beside it, so alt is empty. */
-export function ServiceArt({ id, small }: { id: ServiceId; small?: boolean }) {
-  const { whole, width, height } = posters[id]
-  return small ? (
-    <img src={posters[id].small} width={384} height={480} loading="lazy" alt="" />
-  ) : (
-    <img src={whole} width={width} height={height} loading="lazy" alt="" />
-  )
+/** The close-up. The service's name is always beside it, so alt is empty. */
+export function ServiceArt({ id }: { id: ServiceId }) {
+  return <img src={posters[id].small} width={384} height={480} loading="lazy" alt="" />
 }
 
 /** The main picture of a service's own page: described, and loaded straight away. */
